@@ -1,22 +1,36 @@
-# Laboratorio Patrones de Diseño — Ingeniería de Software II
+# laboratorio-patrones
 
-Universidad Nacional de Colombia · ING SW II 2026-II G2  
-Estudiante: Camilo Alejandro Lagos Malaver · Profesora: Ing. Liliana Olarte
+Design pattern lab for the Software Engineering II course (Universidad Nacional de Colombia, 2026-II, group 2). Student: Camilo Alejandro Lagos Malaver. Instructor: Ing. Liliana Olarte.
 
-Cada patrón tiene su script `.py` y un `.txt` con la salida de terminal al ejecutarlo (`python <archivo>.py`).
+Each pattern is a small, self-contained Python script with a small example scenario. Each script has a matching `*_salida.txt` file containing the terminal output captured from running it. Code comments and output are in Spanish.
 
-| # | Patrón | Tipo | Código | Salida |
-|---|--------|------|--------|--------|
-| 01 | Builder | Creacional | [01_builder.py](01_builder.py) | [01_builder_salida.txt](01_builder_salida.txt) |
-| 02 | Prototype | Creacional | [02_prototype.py](02_prototype.py) | [02_prototype_salida.txt](02_prototype_salida.txt) |
-| 03 | Singleton | Creacional | [03_singleton.py](03_singleton.py) | [03_singleton_salida.txt](03_singleton_salida.txt) |
-| 04 | Factory Method | Creacional | [04_factory_method.py](04_factory_method.py) | [04_factory_method_salida.txt](04_factory_method_salida.txt) |
-| 05 | Adapter | Estructural | [05_adapter.py](05_adapter.py) | [05_adapter_salida.txt](05_adapter_salida.txt) |
-| 06 | Decorator | Estructural | [06_decorator.py](06_decorator.py) | [06_decorator_salida.txt](06_decorator_salida.txt) |
-| 07 | Facade | Estructural | [07_facade.py](07_facade.py) | [07_facade_salida.txt](07_facade_salida.txt) |
-| 08 | Composite | Estructural | [08_composite.py](08_composite.py) | [08_composite_salida.txt](08_composite_salida.txt) |
-| 09 | Strategy | Comportamiento | [09_strategy.py](09_strategy.py) | [09_strategy_salida.txt](09_strategy_salida.txt) |
-| 10 | Observer | Comportamiento | [10_observer.py](10_observer.py) | [10_observer_salida.txt](10_observer_salida.txt) |
-| 11 | Command | Comportamiento | [11_command.py](11_command.py) | [11_command_salida.txt](11_command_salida.txt) |
-| 12 | Template Method | Comportamiento | [12_template_method.py](12_template_method.py) | [12_template_method_salida.txt](12_template_method_salida.txt) |
-| 13 | State | Comportamiento | [13_state.py](13_state.py) | [13_state_salida.txt](13_state_salida.txt) |
+## Run
+
+```bash
+python 01_builder.py
+```
+
+Replace the file name with any script below. The scripts use only the Python standard library (no `requirements` file is present).
+
+## Patterns
+
+| # | Pattern | Type | Example in the script |
+|---|---------|------|-----------------------|
+| 01 | Builder | Creational | `CoffeeBuilder` assembles a `Coffee` (size, milk, sugar, extras) step by step. |
+| 02 | Prototype | Creational | `PromoBanner.clone()` creates copies with `copy.deepcopy`. |
+| 03 | Singleton | Creational | `AppConfig` returns the same instance on every construction (`__new__`). |
+| 04 | Factory Method | Creational | `WonkaFactory` creates `ChocolateBar`, `FizzyLiftingDrink` and `EverlastingGobstopper`, each implementing `prepare()`. |
+| 05 | Adapter | Structural | `LegacyPaymentAdapter` exposes a legacy gateway (`make_payment` in cents) through the `PaymentProcessor.pay` interface. |
+| 06 | Decorator | Structural | `SMSDecorator` and `SlackDecorator` wrap an `EmailNotifier` to add channels. |
+| 07 | Facade | Structural | `HomeTheaterFacade` hides `Projector`, `SoundSystem` and `StreamingPlayer` behind one interface. |
+| 08 | Composite | Structural | `File` and `Folder` share `FileSystemItem.get_size()`, so folders compute their size recursively. |
+| 09 | Strategy | Behavioral | `Cart` applies an interchangeable `DiscountStrategy` (none, student, employee, VIP). |
+| 10 | Observer | Behavioral | `Channel` notifies `EmailSubscriber` and `MobileSubscriber` objects about a video. |
+| 11 | Command | Behavioral | `TurnOnCommand` and `TurnOffCommand` with `undo()`, invoked through `RemoteControl`, act on a `Light`. |
+| 12 | Template Method | Behavioral | `Report.generate()` fixes the order header, body, footer; `TextReport` and `HTMLReport` fill in the steps. |
+| 13 | State | Behavioral | `Order` moves through `Pending`, `Paid`, `Shipped` and `Delivered`; invalid actions print a message. |
+
+## Structure
+
+- `NN_<pattern>.py`: implementation and demo for each pattern
+- `NN_<pattern>_salida.txt`: captured output of that script
